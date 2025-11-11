@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FreshFruits — Home</title>
+
+  <!-- Simple embedded styles (you can move to CSS file) -->
+  <style>
+    :root{
+      --accent:#2f9e44;
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card-bg:#ffffff;
+      --gap:18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    header{
+      background:linear-gradient(90deg, #ffffff 0%, #f1f5f9 100%);
+      border-bottom:1px solid #e6edf3;
+      padding:18px 20px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 16px;}
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#34d399,#10b981);
+      color:white;font-weight:700;font-size:18px;
+    }
+    nav a{margin-left:14px;text-decoration:none;color:var(--muted);}
+    nav a.cta{color:var(--accent);font-weight:600;margin-left:20px;}
+
+    /* Hero */
+    .hero{
+      margin:22px 0;
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .hero-left{
+      flex:1 1 420px;
+      background:linear-gradient(180deg,#ecfdf5,#ffffff);
+      padding:26px;border-radius:12px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.04);
+    }
+    .hero h1{margin:0 0 10px;font-size:28px;}
+    .hero p{margin:0 0 16px;color:var(--muted);}
+    .search{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .search input{
+      flex:1;padding:10px 12px;border-radius:8px;border:1px solid #e6eef3;
+      outline:none;font-size:15px;
+    }
+    .search button{
+      background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;
+      cursor:pointer;font-weight:600;
+    }
+
+    .hero-right{
+      width:320px;
+      flex:0 0 320px;
+      text-align:center;
+    }
+    .hero-right img{max-width:100%;border-radius:12px;box-shadow:0 8px 26px rgba(15,23,42,0.08);}
+
+    /* Products grid */
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 0;}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card-bg);
+      border-radius:12px;padding:12px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.03);
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px;}
+    .card .title{font-weight:700;}
+    .card .price{color:var(--accent);font-weight:700;}
+    .card .meta{color:var(--muted);font-size:13px;}
+    .card button{
+      margin-top:auto;padding:10px;border-radius:8px;border:none;background:#0ea5a1;color:white;cursor:pointer;font-weight:600;
+    }
+
+    /* footer */
+    footer{padding:22px 0;margin-top:26px;border-top:1px solid #e6edf3;background:transparent;}
+    .footer-grid{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+    .small{font-size:13px;color:var(--muted);}
+
+    /* cart badge */
+    .cart{
+      position:relative;display:inline-block;margin-left:8px;
+    }
+    .badge{
+      position:absolute;top:-8px;right:-10px;background:#ef4444;color:white;border-radius:999px;padding:3px 7px;font-size:12px;font-weight:700;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:700px){
+      .hero-right{order:2;width:100%}
+      .hero-left{order:1;width:100%}
+      nav a{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="/">
+        <div class="logo">FF</div>
+        <div>
+          <div style="font-weight:800;">FreshFruits</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px;">Farm fresh delivered</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/cart" class="cta">Cart <span class="cart" aria-hidden="true"><span id="cartBadge" class="badge" style="display:none">0</span></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <h1 id="hero-heading">Fresh fruits — straight from the farm to your door 🍎🍌</h1>
+        <p>Buy seasonal and organic fruits. Quick delivery, secure checkout, and the freshest quality guaranteed.</p>
+
+        <div class="search" role="search" aria-label="Search products">
+          <input id="searchInput" type="search" placeholder="Search fruits, e.g. apple, mango..." aria-label="Search products">
+          <button id="searchBtn">Search</button>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+          <span class="small">Free delivery over $25</span>
+          <span class="small">•</span>
+          <span class="small">30-day freshness guarantee</span>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <img src="https://via.placeholder.com/600x360.png?text=Fresh+Fruits+Basket" alt="Fresh fruits basket">
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section aria-labelledby="featuredTitle">
+      <div class="section-title">
+        <h2 id="featuredTitle">Featured Fruits</h2>
+        <div class="small">Hand-picked seasonal favorites</div>
+      </div>
+
+      <div class="grid" id="productsGrid">
+        <!-- product cards (sample) -->
+        <article class="card" data-name="Red Apples" data-price="3.50">
+          <img src="https://via.placeholder.com/400x240.png?text=Apples" alt="Red apples">
+          <div class="title">Red Apples</div>
+          <div class="meta">Crisp & sweet • 1 kg</div>
+          <div class="price">$3.50</div>
+          <button class="addBtn">Add to cart</button>
+        </article>
+
+        <article class="card" data-name="Bananas" data-price="1.80">
+          <img src="https://via.placeholder.com/400x240.png?text=Bananas" alt="Fresh bananas">
+          <div class="title">Bananas</div>
+          <div class="meta">Ripe & creamy • bunch</div>
+          <div class="price">$1.80</div>
+          <button class="addBtn">Add to cart</button>
+        </article>
+
+        <article class="card" data-name="Mangoes" data-price="4.20">
+          <img src="https://via.placeholder.com/400x240.png?text=Mangoes" alt="Sweet mangoes">
+          <div class="title">Mangoes</div>
+          <div class="meta">Juicy & tropical • 2 pcs</div>
+          <div class="price">$4.20</div>
+          <button class="addBtn">Add to cart</button>
+        </article>
+
+        <article class="card" data-name="Blueberries" data-price="5.00">
+          <img src="https://via.placeholder.com/400x240.png?text=Blueberries" alt="Blueberries">
+          <div class="title">Blueberries</div>
+          <div class="meta">Organic • 250g</div>
+          <div class="price">$5.00</div>
+          <button class="addBtn">Add to cart</button>
+        </article>
+
+        <article class="card" data-name="Pineapple" data-price="3.90">
+          <img src="https://via.placeholder.com/400x240.png?text=Pineapple" alt="Pineapple">
+          <div class="title">Pineapple</div>
+          <div class="meta">Sweet & tangy • 1 pc</div>
+          <div class="price">$3.90</div>
+          <button class="addBtn">Add to cart</button>
+        </article>
+
+        <article class="card" data-name="Strawberries" data-price="4.50">
+          <img src="https://via.placeholder.com/400x240.png?text=Strawberries" alt="Strawberries">
+          <div class="title">Strawberries</div>
+          <div class="meta">Fresh picked • 500g</div>
+          <div class="price">$4.50</div>
+          <button class="addBtn">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick info -->
+    <section style="margin-top:22px;display:flex;gap:18px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px;background:var(--card-bg);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.03);">
+        <strong>Why FreshFruits?</strong>
+        <p class="small" style="margin-top:8px;color:var(--muted)">We source from local farms, pick daily, and deliver fast. Support local farmers and eat healthy.</p>
+      </div>
+
+      <div style="flex:1;min-width:220px;background:var(--card-bg);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.03);">
+        <strong>Secure payments</strong>
+        <p class="small" style="margin-top:8px;color:var(--muted)">Multiple payment options and encrypted checkout for safe purchases.</p>
+      </div>
+
+      <div style="flex:1;min-width:220px;background:var(--card-bg);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.03);">
+        <strong>Fast delivery</strong>
+        <p class="small" style="margin-top:8px;color:var(--muted)">Same-day delivery in city areas. Track your order in real-time.</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <strong>FreshFruits</strong>
+          <div class="small" style="margin-top:6px">© <span id="year"></span> FreshFruits. All rights reserved.</div>
+        </div>
+
+        <div class="small">
+          <a href="/about">About</a> • <a href="/contact">Contact</a> • <a href="/terms">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Simple client-side JS for search + cart badge -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // cart state (client-only demo)
+    const cart = { count: 0 };
+
+    function updateCartBadge(){
+      const badge = document.getElementById('cartBadge');
+      if (cart.count > 0) {
+        badge.style.display = 'inline-block';
+        badge.textContent = cart.count;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    // Add to cart buttons
+    document.querySelectorAll('.addBtn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        cart.count++;
+        updateCartBadge();
+
+        // small fly-to-cart visual feedback (simple)
+        btn.textContent = 'Added ✓';
+        setTimeout(()=> btn.textContent = 'Add to cart', 900);
+      });
+    });
+
+    // Simple search (client-only filter)
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const products = Array.from(document.querySelectorAll('#productsGrid .card'));
+
+    function doSearch(){
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        products.forEach(p => p.style.display = '');
+        return;
+      }
+      products.forEach(p => {
+        const name = p.dataset.name.toLowerCase();
+        if (name.includes(q)) p.style.display = '';
+        else p.style.display = 'none';
+      });
+    }
+
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doSearch();
+    });
+
+    // initialize
+    updateCartBadge();
+  </script>
+</body>
+</html>
